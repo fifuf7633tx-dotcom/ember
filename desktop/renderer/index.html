@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src *">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="ember.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="glow-bg"></div>
+<div class="app" id="app">
+  <aside class="rail glass" id="rail">
+    <div class="rail-top drag">
+      <div class="brand"><span class="flame"></span><b>Ember</b></div>
+    </div>
+    <button class="new-tab" id="newTab"><span>＋</span> নতুন ট্যাব <kbd>Ctrl T</kbd></button>
+    <div class="rail-label">খোলা ট্যাব</div>
+    <ul class="tabs" id="tabs"></ul>
+    <div class="rail-foot">
+      <div class="shield-chip" id="shieldChip">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2.5 4.5 5.6v5.7c0 4.6 3.1 8.2 7.5 10.2 4.4-2 7.5-5.6 7.5-10.2V5.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        <div><strong id="blockedCount">0</strong><small>ট্র্যাকার আটকানো হয়েছে</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <header class="toolbar drag">
+      <div class="nav no-drag">
+        <button id="back" title="পিছনে" aria-label="পিছনে">‹</button>
+        <button id="fwd" title="সামনে" aria-label="সামনে">›</button>
+        <button id="reload" title="রিলোড" aria-label="রিলোড">↻</button>
+      </div>
+      <form class="omnibox glass no-drag" id="omniForm" autocomplete="off">
+        <span class="lock" id="lock">◐</span>
+        <input id="omni" spellcheck="false" placeholder="সার্চ করুন বা ঠিকানা লিখুন" aria-label="ঠিকানা বার">
+        <span class="omni-hint">Ctrl L</span>
+      </form>
+      <div class="nav no-drag">
+        <button id="shieldBtn" class="on" title="Ember Shield" aria-label="Shield চালু/বন্ধ">⛨</button>
+        <button id="panelBtn" title="প্যানেল" aria-label="সাইড প্যানেল">▤</button>
+      </div>
+    </header>
+    <section class="views" id="views"></section>
+  </main>
+
+  <aside class="panel glass" id="panel" hidden>
+    <h2>Ember Shield</h2>
+    <p class="muted">এই সেশনে আপনার হয়ে যা আটকানো হয়েছে</p>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg"/></svg><div><strong id="ringNum">0</strong><small>ট্র্যাকার</small></div></div>
+    <label class="switch"><input type="checkbox" id="shieldToggle" checked><span></span> Shield চালু</label>
+    <h3>সর্বশেষ আটকানো</h3>
+    <ul class="log" id="blockLog"><li class="muted">এখনও কিছু নেই</li></ul>
+  </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

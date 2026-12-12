@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember — আগুনের মতো দ্রুত, কাচের মতো স্বচ্ছ ব্রাউজার</title>
+<meta name="description" content="Ember একটি দ্রুত, প্রাইভেট ও সুন্দর ডিজাইনের ব্রাউজার। Windows, macOS, Linux ও Android-এ।">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="ember.css">
+<style>
+a{color:inherit;text-decoration:none}
+.nav{max-width:1180px;margin:0 auto;padding:22px clamp(20px,4vw,48px);display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px var(--display);letter-spacing:-.03em}
+.flame{width:22px;height:22px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:var(--grad);box-shadow:0 0 22px rgba(255,106,26,.8)}
+.nav nav{margin-left:auto;display:flex;gap:26px;color:var(--muted);font-size:14.5px}.nav nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:var(--r-pill);font:600 15.5px var(--body);border:1px solid var(--line-2);background:var(--glass);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.hot{background:var(--grad);color:#1a0b02;border:0;box-shadow:0 14px 40px -12px rgba(255,106,26,.8)}
+.hero{max-width:1180px;margin:0 auto;padding:clamp(30px,6vw,80px) clamp(20px,4vw,48px) 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
+h1{font:800 clamp(46px,7vw,96px)/.95 var(--display);letter-spacing:-.05em}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);max-width:30em;margin:26px 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}.sub{margin-top:18px;color:var(--faint);font-size:13.5px}
+/* browser mock */
+.mock{position:relative;border-radius:22px;padding:10px;display:grid;grid-template-columns:150px 1fr;gap:8px;aspect-ratio:1.28;transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);box-shadow:0 60px 120px -40px rgba(255,106,26,.5);animation:float 8s ease-in-out infinite alternate}
+@keyframes float{to{transform:perspective(1400px) rotateY(-4deg) rotateX(1deg) translateY(-8px)}}
+.m-rail{border-radius:14px;background:var(--glass);border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:7px}
+.m-new{height:30px;border-radius:10px;background:var(--grad);margin-bottom:8px}
+.m-tab{height:26px;border-radius:9px;background:var(--glass)}.m-tab.a{background:var(--glass-2);border:1px solid var(--line-2)}
+.m-main{display:flex;flex-direction:column;gap:8px}
+.m-bar{height:34px;border-radius:99px;background:var(--glass);border:1px solid rgba(255,154,61,.5);width:70%;margin:0 auto;box-shadow:0 0 24px rgba(255,106,26,.35)}
+.m-view{flex:1;border-radius:14px;background:var(--ink-1);border:1px solid var(--line);display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:10px}
+.m-view i{border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.m-view i:first-child{grid-row:span 2;background:linear-gradient(160deg,rgba(255,154,61,.3),rgba(255,61,46,.05))}
+.feat{max-width:1180px;margin:0 auto;padding:70px clamp(20px,4vw,48px);display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.f{border-radius:var(--r-lg);padding:30px;grid-column:span 2}
+.f.wide{grid-column:span 4}.f.full{grid-column:span 6}.f.tall{grid-row:span 2}
+.f h3{font:700 24px var(--display);letter-spacing:-.02em;margin-bottom:10px}.f p{color:var(--muted)}
+.f .num{font:800 44px/1 var(--display);letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.dl{max-width:1180px;margin:30px auto 0;padding:0 clamp(20px,4vw,48px)}
+.dl-box{border-radius:32px;padding:clamp(30px,5vw,64px);text-align:center;background:linear-gradient(135deg,rgba(255,154,61,.22),rgba(255,61,46,.08)),var(--glass)}
+.dl-box h2{font:800 clamp(34px,5vw,60px)/1 var(--display);letter-spacing:-.04em;margin-bottom:12px}
+.dl-box p{color:var(--muted);margin-bottom:28px}.dl-box .cta{justify-content:center}
+footer{max-width:1180px;margin:0 auto;padding:40px clamp(20px,4vw,48px);color:var(--faint);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.mock{transform:none;animation:none}.feat{grid-template-columns:1fr 1fr}.f,.f.wide,.f.full{grid-column:span 2}.nav nav{display:none}}
+</style>
+</head>
+<body>
+<div class="glow-bg"></div>
+<header class="nav"><a class="brand" href="#"><span class="flame"></span>Ember</a>
+  <nav><a href="#features">ফিচার</a><a href="#download">ডাউনলোড</a><a href="https://github.com/YOUR_USERNAME/ember">GitHub</a></nav></header>
+
+<section class="hero">
+  <div>
+    <h1>ব্রাউজিং হোক <em>আগুনের</em> মতো দ্রুত।</h1>
+    <p class="lead">Ember বিজ্ঞাপন ও ট্র্যাকার আটকায়, ট্যাব সাজায় বাঁ পাশে, আর প্রতিটা নতুন ট্যাবকে বানায় আপনার নিজের ড্যাশবোর্ড।</p>
+    <div class="cta"><a class="btn hot" href="#download">ডাউনলোড করুন</a><a class="btn" href="newtab.html">নিউ ট্যাব দেখুন</a></div>
+    <p class="sub">Windows · macOS · Linux · Android</p>
+  </div>
+  <div class="mock glass" aria-hidden="true">
+    <div class="m-rail"><div class="m-new"></div><div class="m-tab a"></div><div class="m-tab"></div><div class="m-tab"></div><div class="m-tab"></div></div>
+    <div class="m-main"><div class="m-bar"></div><div class="m-view"><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<section class="feat" id="features">
+  <div class="f glass wide"><h3>ভার্টিক্যাল ট্যাব রেল</h3><p>ট্যাবের নাম পুরোটা পড়া যায়। ডজনখানেক ট্যাব খুললেও কোনটা কী চিনতে অসুবিধা হয় না।</p></div>
+  <div class="f glass tall"><div class="num">১ ক্লিক</div><h3>ট্র্যাকার, কোনো ঝামেলা ছাড়া</h3><p>Ember Shield জানিয়ে দেয় কতগুলো ট্র্যাকার আটকানো হলো। এক ক্লিকে বন্ধ বা চালু করুন।</p></div>
+  <div class="f glass"><h3>নিজের নিউ ট্যাব</h3><p>ঘড়ি, সার্চ, প্রিয় সাইট, নোট আর ফোকাস টাইমার — সব এক পাতায়।</p></div>
+  <div class="f glass"><h3>বাংলা ও ইংরেজি</h3><p>বাংলা ইন্টারফেস, সুন্দর বাংলা ফন্ট।</p></div>
+  <div class="f glass full"><h3>প্রতিটা প্ল্যাটফর্মে একই ডিজাইন</h3><p>ডেস্কটপে Electron, মোবাইলে Android অ্যাপ — একই গ্লাস আর আগুনের রঙ।</p></div>
+</section>
+
+<section class="dl" id="download"><div class="dl-box glass">
+  <h2>আজই শুরু করুন</h2><p>সর্বশেষ ভার্সন GitHub Releases থেকে নামান।</p>
+  <div class="cta">
+    <a class="btn hot" href="https://github.com/YOUR_USERNAME/ember/releases/latest">Windows / macOS / Linux</a>
+    <a class="btn" href="https://github.com/YOUR_USERNAME/ember/releases/latest">Android APK</a>
+  </div>
+</div></section>
+<footer><span>© Ember</span><span>MIT লাইসেন্স · ওপেন সোর্স</span></footer>
+</body>
+</html>

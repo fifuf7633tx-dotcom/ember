@@ -1,0 +1,22 @@
+/* Ember design tokens + glass primitives (shared by desktop app, new tab page and site) */
+:root{
+  --ink-0:#0a0807; --ink-1:#14100e; --ink-2:#1e1815; --ink-3:#2a211c;
+  --text:#f6ede4; --muted:#a89a8e; --faint:#6f635a;
+  --ember-1:#ff6a1a; --ember-2:#ff9a3d; --ember-3:#ffc46b; --hot:#ff3d2e;
+  --glass:rgba(255,240,228,.06); --glass-2:rgba(255,240,228,.10);
+  --line:rgba(255,226,205,.11); --line-2:rgba(255,226,205,.2);
+  --grad:linear-gradient(135deg,var(--ember-3) 0%,var(--ember-2) 38%,var(--ember-1) 72%,var(--hot) 100%);
+  --r-sm:10px; --r-md:16px; --r-lg:26px; --r-pill:999px;
+  --display:"Bricolage Grotesque","Hind Siliguri","Noto Sans Bengali","Segoe UI",system-ui,sans-serif;
+  --body:"Hind Siliguri","Noto Sans Bengali","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink-0);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%)}
+.glow-bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(60vw 50vh at 85% -10%,rgba(255,106,26,.28),transparent 70%),
+  radial-gradient(50vw 50vh at -5% 105%,rgba(255,61,46,.18),transparent 70%),
+  radial-gradient(40vw 40vh at 50% 120%,rgba(255,196,107,.10),transparent 70%),var(--ink-0)}
+:focus-visible{outline:2px solid var(--ember-2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

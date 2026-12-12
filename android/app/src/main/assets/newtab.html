@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>নতুন ট্যাব</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hind+Siliguri:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="ember.css">
+<style>
+body{min-height:100vh;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px);display:grid;gap:16px;
+  grid-template-columns:1.35fr 1fr 1fr;grid-template-areas:"clock search search" "clock dial shield" "notes dial focus"}
+.card{border-radius:var(--r-lg);padding:26px;position:relative;overflow:hidden}
+.clock{grid-area:clock;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;background:linear-gradient(160deg,rgba(255,154,61,.16),rgba(255,61,46,.04) 60%),var(--glass)}
+.hello{color:var(--ember-2);font-size:17px;font-weight:500}
+.time{font:800 clamp(88px,13vw,168px)/.86 var(--display);letter-spacing:-.06em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(255,106,26,.35))}
+.date{color:var(--muted);font-size:16px;margin-top:10px}
+.orb{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,154,61,.35),transparent 65%);animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.25);opacity:.6}}
+.search{grid-area:search;display:flex;align-items:center;gap:14px;padding:0 26px;min-height:82px;border-radius:var(--r-pill)}
+.search:focus-within{border-color:rgba(255,154,61,.6);box-shadow:0 0 0 5px rgba(255,106,26,.14),0 20px 60px -20px rgba(255,106,26,.6)}
+.search svg{color:var(--ember-2);flex:none}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:500 20px var(--body);min-width:0}
+.search input::placeholder{color:var(--faint)}
+.search button{border:0;border-radius:var(--r-pill);padding:12px 22px;background:var(--grad);color:#1a0b02;font:600 15px var(--body);cursor:pointer}
+.dial{grid-area:dial;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start;padding:20px}
+.dial h2,.notes h2,.shield h2,.focus h2{font:600 14px var(--body);color:var(--muted);grid-column:1/-1;margin-bottom:2px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border-radius:var(--r-md);text-decoration:none;color:var(--text);font-size:13.5px;background:var(--glass);border:1px solid var(--line);transition:transform .2s,border-color .2s,background .2s}
+.tile:nth-of-type(even){transform:translateY(14px)}
+.tile:hover{border-color:rgba(255,154,61,.55);background:var(--glass-2);transform:translateY(-3px)}
+.tile:nth-of-type(even):hover{transform:translateY(10px)}
+.tile i{width:46px;height:46px;border-radius:15px;display:grid;place-content:center;font:700 20px var(--display);font-style:normal;color:#1a0b02;background:var(--grad)}
+.tile:nth-of-type(2) i{background:linear-gradient(135deg,#ffe1b0,#ffa24d)}.tile:nth-of-type(3) i{background:linear-gradient(135deg,#ffb07a,#ff5a2a)}
+.tile:nth-of-type(4) i{background:linear-gradient(135deg,#ff9a3d,#ff3d2e)}.tile:nth-of-type(5) i{background:linear-gradient(135deg,#ffd27a,#ff7a1a)}
+.shield{grid-area:shield;display:flex;flex-direction:column;justify-content:space-between}
+.big{font:800 64px/1 var(--display);letter-spacing:-.04em}
+.spark{display:flex;gap:4px;align-items:flex-end;height:46px;margin-top:14px}
+.spark b{flex:1;border-radius:4px;background:var(--grad);opacity:.85;min-height:6px}
+.small{color:var(--muted);font-size:13.5px}
+.notes{grid-area:notes}
+.notes textarea{width:100%;height:150px;margin-top:10px;resize:none;background:none;border:0;outline:0;color:var(--text);font:400 15px/1.7 var(--body)}
+.notes textarea::placeholder{color:var(--faint)}
+.focus{grid-area:focus;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.fring{position:relative;width:120px;height:120px;margin:6px 0}
+.fring svg{transform:rotate(-90deg)}.fring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.fring .bg{stroke:var(--glass-2)}.fring .fg{stroke:var(--ember-2);stroke-dasharray:314;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgba(255,106,26,.7))}
+.fring span{position:absolute;inset:0;display:grid;place-content:center;font:700 26px var(--display)}
+.focus button{border:1px solid var(--line-2);background:var(--glass);color:var(--text);border-radius:var(--r-pill);padding:8px 20px;font:500 14px var(--body);cursor:pointer}
+.focus button:hover{background:var(--glass-2)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr 1fr;grid-template-areas:"clock clock" "search search" "dial dial" "shield focus" "notes notes"}.clock{min-height:300px}}
+@media(max-width:560px){.wrap{grid-template-columns:1fr;grid-template-areas:"clock" "search" "dial" "shield" "focus" "notes"}.search{min-height:68px;padding:0 16px}.search button{display:none}}
+</style>
+</head>
+<body>
+<div class="glow-bg"></div>
+<div class="wrap">
+  <section class="card clock glass"><div class="orb"></div>
+    <div class="hello" id="hello">শুভ দিন</div>
+    <div><div class="time" id="time">00:00</div><div class="date" id="date"></div></div>
+  </section>
+
+  <form class="card search glass" id="sf" role="search">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" autofocus autocomplete="off" placeholder="কী খুঁজছেন? সার্চ করুন বা ঠিকানা লিখুন" aria-label="সার্চ">
+    <button>সার্চ</button>
+  </form>
+
+  <nav class="card dial glass" aria-label="দ্রুত লিংক">
+    <h2>প্রিয় সাইট</h2>
+    <a class="tile" href="https://www.wikipedia.org"><i>W</i>উইকিপিডিয়া</a>
+    <a class="tile" href="https://github.com"><i>G</i>GitHub</a>
+    <a class="tile" href="https://www.youtube.com"><i>Y</i>YouTube</a>
+    <a class="tile" href="https://news.ycombinator.com"><i>H</i>Hacker News</a>
+    <a class="tile" href="https://www.prothomalo.com"><i>প্র</i>প্রথম আলো</a>
+    <a class="tile" href="https://maps.google.com"><i>M</i>ম্যাপ</a>
+  </nav>
+
+  <section class="card shield glass">
+    <h2>আজ আটকানো</h2>
+    <div><div class="big" id="blk">0</div><div class="small">ট্র্যাকার ও বিজ্ঞাপন</div></div>
+    <div class="spark" id="spark" aria-hidden="true"></div>
+  </section>
+
+  <section class="card notes glass">
+    <h2>দ্রুত নোট</h2>
+    <textarea id="note" placeholder="এখানে লিখে রাখুন — আপনার ডিভাইসেই সেভ থাকবে"></textarea>
+  </section>
+
+  <section class="card focus glass">
+    <h2>ফোকাস টাইমার</h2>
+    <div class="fring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" id="ffg" cx="60" cy="60" r="50"/></svg><span id="ftime">25:00</span></div>
+    <button id="fbtn">শুরু করুন</button>
+  </section>
+</div>
+<script>
+const $=s=>document.querySelector(s), bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function tick(){const d=new Date(),h=d.getHours();
+  $('#time').textContent=String(h).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  $('#hello').textContent=h<5?'শুভ রাত্রি':h<12?'শুভ সকাল':h<16?'শুভ দুপুর':h<18?'শুভ বিকাল':'শুভ সন্ধ্যা';
+  $('#date').textContent=new Intl.DateTimeFormat('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);}
+tick();setInterval(tick,10000);
+$('#sf').onsubmit=e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;
+  location.href=/^https?:\/\//i.test(v)?v:/^[\w-]+(\.[\w-]+)+(\/.*)?$/.test(v)&&!/\s/.test(v)?'https://'+v:'https://duckduckgo.com/?q='+encodeURIComponent(v);};
+try{$('#note').value=localStorage.getItem('ember.note')||'';$('#note').oninput=e=>localStorage.setItem('ember.note',e.target.value);}catch{}
+// decorative 14-day bars (placeholder until real stats are wired in)
+const heights=[30,55,40,70,48,85,62,38,74,90,58,66,80,100];
+$('#spark').innerHTML=heights.map(h=>`<b style="height:${h}%"></b>`).join('');
+$('#blk').textContent=bn(0);
+// focus timer
+let left=1500,timer=null;const fmt=s=>bn(String(Math.floor(s/60)).padStart(2,'0'))+':'+bn(String(s%60).padStart(2,'0'));
+$('#ftime').textContent=fmt(left);
+$('#fbtn').onclick=()=>{if(timer){clearInterval(timer);timer=null;left=1500;$('#fbtn').textContent='শুরু করুন';}else{$('#fbtn').textContent='থামান';
+  timer=setInterval(()=>{left--;$('#ftime').textContent=fmt(left);$('#ffg').style.strokeDashoffset=314*(1-left/1500);if(left<=0){clearInterval(timer);timer=null;left=1500;$('#fbtn').textContent='শুরু করুন';}},1000);}
+  $('#ftime').textContent=fmt(left);};
+</script>
+</body>
+</html>
